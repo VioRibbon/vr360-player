@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="icon" href="../icon.png">
 <link rel="manifest" href="./app.webmanifest">
-<link rel="stylesheet" href="./style.css?v=2">
+<link rel="stylesheet" href="./style.css?v=3">
 <title>空间放映室</title>
 </head>
 <body data-mode="home">
@@ -23,7 +23,7 @@
   <header><img src="../apple-touch-icon.png" alt="" width="34" height="34"><h1>空间放映室</h1><a href="./target.html" target="_blank" rel="noopener">电脑定位图 ↗</a></header>
   <section>
     <h2 id="asset">打开三维场景</h2>
-    <p id="help">把微信收到的 ZIP 存到「文件」，在这里选中就能播放。无需解压，也可以直接选 GLB 模型。</p>
+    <p id="help">从「文件」选择微信保存的 ZIP 或 GLB，无需解压。播放时点「360° 环视」就能转头看四周。</p>
     <div class="actions">
       <button class="go" id="choose"><svg viewBox="0 0 24 24"><path d="M2 17V6q0-2 2-2h5l3 3h7q2 0 2 2v1M2 18l2-7h18l-2 7q-.5 2-2 2H4q-2 0-2-2Z"/></svg><span id="chooseLabel">选择本机文件</span></button>
       <div class="row">
@@ -47,7 +47,8 @@
     <nav>
       <button id="exit">返回</button>
       <span id="tracking">拖动查看</span>
-      <button id="locate">定位</button>
+      <button id="motion" aria-pressed="false" hidden>360° 环视</button>
+      <button id="locate" aria-label="相机定位">相机定位</button>
       <button id="center">回正</button>
       <button id="split">眼镜模式</button>
     </nav>
@@ -60,6 +61,6 @@
 </div>
 <div id="notice" role="status" hidden></div>
 <noscript>请启用 JavaScript 后再打开。</noscript>
-<script type="module" src="./viewer.js?v=2"></script>
+<script type="module" src="./viewer.js?v=3"></script>
 </body>
 </html>
