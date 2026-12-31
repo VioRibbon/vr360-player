@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; connect-src blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="空间放映室">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0a1929">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="icon" href="../icon.png">
+<link rel="manifest" href="./app.webmanifest">
+<link rel="stylesheet" href="./style.css">
+<title>空间放映室</title>
+</head>
+<body data-mode="home">
+<canvas id="stage" aria-label="三维场景，拖动查看"></canvas>
+<video id="camera" muted playsinline webkit-playsinline aria-hidden="true"></video>
+<main id="menu">
+  <header><img src="../apple-touch-icon.png" alt="" width="34" height="34"><h1>空间放映室</h1><a href="./target.html" target="_blank" rel="noopener">电脑定位图 ↗</a></header>
+  <section>
+    <h2 id="asset">港口吊装</h2>
+    <p id="help">电脑打开定位图，手机横过来对准黑白方块。坐稳后，轻移手机看场景的侧面。</p>
+    <div class="actions">
+      <button class="go" id="start"><svg viewBox="0 0 24 24"><path d="M4 6h3l2-3h6l2 3h3q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V8q0-2 2-2Z"/><circle cx="12" cy="13" r="4"/></svg>开启后置相机定位</button>
+      <div class="row">
+        <button id="choose"><svg viewBox="0 0 24 24"><path d="M2 17V6q0-2 2-2h5l3 3h7q2 0 2 2v1M2 18l2-7h18l-2 7q-.5 2-2 2H4q-2 0-2-2Z"/></svg>选本机文件</button>
+        <button id="preview">直接预览</button>
+      </div>
+      <input id="file" type="file" hidden>
+    </div>
+    <small id="privacy">仅支持内嵌资源的 GLB。文件和相机画面只在本机处理。</small>
+    <p id="error" role="alert" hidden></p>
+  </section>
+</main>
+<div id="aim">
+  <div class="frame"></div>
+  <span id="aimText" role="status">让黑白方块和白边完整入镜</span>
+  <button id="cancel">关闭相机</button>
+</div>
+<div id="player">
+  <div id="lost" hidden role="status"><span>请重新对准定位图</span><span>请重新对准定位图</span></div>
+  <div id="tools">
+    <nav>
+      <button id="exit">返回</button>
+      <span id="tracking">拖动查看</span>
+      <button id="center">回正</button>
+      <button id="split">眼镜模式</button>
+    </nav>
+    <div id="timeline">
+      <button id="pause" class="compact">暂停</button>
+      <input id="seek" type="range" min="0" max="1" step=".01" value="0" aria-label="动画进度" hidden>
+      <output id="time"></output>
+    </div>
+  </div>
+</div>
+<div id="notice" role="status" hidden></div>
+<noscript>请启用 JavaScript 后再打开。</noscript>
+<script type="module" src="./viewer.js"></script>
+</body>
+</html>
