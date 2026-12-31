@@ -51,6 +51,9 @@ body.live #tracking:before{content:"";width:7px;height:7px;border-radius:50%;bac
 #tools.quiet :is(button,input){pointer-events:none}
 #lost{display:flex;align-items:center;justify-content:space-around}
 #lost span{font-size:14px;color:#ffdc82}
+#lost.free{align-items:flex-end;bottom:23%;animation:fadeHint .6s 2s forwards}
+#lost.free span{font-size:13px;padding:5px 12px;border-radius:20px}
+@keyframes fadeHint{to{opacity:0}}
 body:not(.split) #lost span+span{display:none}
 @media(orientation:portrait){
  body[data-mode="home"]{background:#172e43;--offset:max(0px,calc(var(--top) - 14px))}
@@ -80,12 +83,12 @@ body:not(.split) #lost span+span{display:none}
  small{margin-top:10px}
 }
 @media(max-height:332px){#menu header img{display:none}#menu{gap:8px}small{font-size:11px}}
-@media(max-width:412px){body:not(.live) #tracking{display:none}#exit{margin-right:auto}#player button{padding:0 11px}}
+@media(max-width:412px){#player button{padding:0 11px}}
 @media(max-width:360px){:root{--side:14px}#player button{padding:0 10px}#tracking{padding:4px 2px}.row button{padding:0 9px;font-size:14px}}
 @media(max-width:520px){
  #player nav{gap:5px}
  #player nav button{padding:0 8px;font-size:14px}
- body.live #tracking{margin-right:0}
+ #tracking{margin-right:0}
  #exit{margin-right:auto}
  #tracking[hidden]+#motion{margin-right:0}
 }
@@ -94,5 +97,6 @@ body:not(.split) #lost span+span{display:none}
 }
 @media(max-width:350px){
  #player nav{gap:3px}
- #player nav button{font-size:12px;padding:0 5px}
+ #player nav button{font-size:12px;padding:0 4px}
+ .row button{padding:0 6px;gap:5px}
 }
