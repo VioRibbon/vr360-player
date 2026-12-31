@@ -2,10 +2,42 @@
 const $=id=>document.getElementById(id),canvas=$('scene'),v=$('film'), body=document.body;
 let split=false,hideTimer,watch,active=false,tracking=false,lastEvent=0,pose=null,zero=null,dx=0,dy=0;
 let loaded=false,dirty=true,uploaded=-1,source,preview=true,lock=null;
+const panel=$('alignment'),pref='vr360.eyeGap',eye=panel.querySelector('.eye');
+eye.after(eye.cloneNode(true));
+let gap=0,resume=false;
+// Each viewport is half the screen. A clip-space step is half as large in CSS.
+function changeGap(n){
+ gap=Math.max(-22,Math.min(14,Math.round(n*2)/2));
+ panel.style.setProperty('--move',gap/2+'%');
+ $('value').textContent=gap>0?'+'+gap:String(gap);
+ $('closer').disabled=gap===-22;$('apart').disabled=gap===14;dirty=true
+}
+try{changeGap(Number(localStorage.getItem(pref))||0)}catch{changeGap(0)}
+$('closer').onclick=()=>changeGap(gap-.5);
+$('apart').onclick=()=>changeGap(gap+.5);
+$('resetGap').onclick=()=>changeGap(0);
+$('calibrate').onclick=()=>{
+ resume=!v.paused;v.pause();reveal();panel.hidden=false;
+ document.querySelector('main').inert=true;$('done').focus()
+};
+function finishAlignment(){
+ panel.hidden=true;document.querySelector('main').inert=false;
+ try{localStorage.setItem(pref,String(gap))}catch{}
+ if(resume)play();
+ if(split)wake();
+ reveal(split||resume?2200:0)
+}
+$('done').onclick=finishAlignment;
+addEventListener('keydown',e=>{
+ if(panel.hidden)return;
+ if(e.key==='ArrowLeft')$('closer').click();
+ if(e.key==='ArrowRight')$('apart').click();
+ if(e.key==='Escape')finishAlignment()
+});
 function say(t,w=false){$('hint').textContent=t;$('hint').className=w?'warn':''}
 function reveal(delay=0){
   clearTimeout(hideTimer);body.classList.remove('hide');
-  if(delay&&(split||!v.paused)&&!$('hint').className)hideTimer=setTimeout(()=>body.classList.add('hide'),delay)
+  if(delay&&panel.hidden&&(split||!v.paused)&&!$('hint').className)hideTimer=setTimeout(()=>body.classList.add('hide'),delay)
 }
 function fail(t){say(t,true);reveal()}
 const gl=canvas.getContext('webgl',{alpha:false,antialias:false,depth:false});
@@ -44,6 +76,7 @@ function resize(){
  const ratio=Math.min(3,devicePixelRatio||1);
  canvas.width=2*Math.round(canvas.clientWidth*ratio/2);canvas.height=Math.round(canvas.clientHeight*ratio);
  if(split&&canvas.width<canvas.height)mode(false);
+ if(!panel.hidden&&canvas.width<canvas.height)finishAlignment();
  dirty=true
 }
 function orientation(e){
@@ -103,7 +136,7 @@ function frame(){
   const eyes=split?2:1,w=canvas.width/eyes,h=canvas.height;
   gl.uniformMatrix3fv(cam,false,matrix());gl.uniform1f(aspect,w/h);gl.uniform1f(scale,split ? .89 : Math.min(1.28,1.12*h/w));
   for(let i=0;i<eyes;i++){
-   gl.viewport(i*w,0,w,h);gl.uniform1f(offset,split?(2*i-1)*Number($('gap').value)/100:0);
+   gl.viewport(i*w,0,w,h);gl.uniform1f(offset,split?(2*i-1)*gap/100:0);
    gl.drawArrays(gl.TRIANGLES,0,3)
   }
   dirty=false
@@ -121,7 +154,6 @@ $('vr').onclick=()=>{
  else if(tracking)say('已跟随转头，轻点画面可显示控制栏。');
  if(source&&v.paused)play();else reveal(2200)
 };
-$('gap').oninput=()=>{dirty=true;reveal(3000)};
 let pointer;
 canvas.onpointerdown=e=>{pointer={x:e.clientX,y:e.clientY,a:dx,b:dy,moved:false};canvas.setPointerCapture(e.pointerId)};
 canvas.onpointermove=e=>{

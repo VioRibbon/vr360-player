@@ -32,8 +32,26 @@ input[type=range]{width:0;min-width:0;flex:1;accent-color:#ffcd51;height:28px}
 #hint.warn{background:#362713f5;color:#ffdf92;padding:8px 12px;border-radius:8px;width:fit-content}
 body.hide main{display:none}
 [hidden]{display:none!important}
-#align{display:none}
-body.split #align{display:flex;justify-content:center;margin-bottom:6px}
+#calibrate{display:none}
+@media(orientation:landscape){#calibrate{display:flex}}
+body.split #calibrate{background:#ffcd51;color:#152b40}
+#alignment{position:fixed;inset:0;background:#091629;z-index:2;touch-action:manipulation;display:flex;align-items:center}
+#alignment:before{content:"";position:absolute;left:50%;top:0;height:100%;width:1px;background:#ffcd51}
+.eye{position:relative;flex:1;text-align:center;transform:translateX(calc(-1 * var(--move)))}
+.eye+.eye{transform:translateX(var(--move))}
+.eye svg{width:min(33vh,26vw,150px);height:auto;display:block;margin:auto;stroke-width:2}
+.eye p{position:absolute;width:100%;margin:0;bottom:108%;font-size:clamp(12px,4.3vh,16px);font-weight:500;color:#dbebfc}
+#alignment nav{position:absolute;bottom:max(8px,env(safe-area-inset-bottom));left:max(14px,env(safe-area-inset-left));right:max(14px,env(safe-area-inset-right));justify-content:center;gap:8px}
+#alignment button{background:#20354f;min-width:70px;padding:0 12px}
+#alignment #done{background:#ffcd51;color:#11263c}
+#alignment button:disabled{opacity:.5}
+#alignment output{font-variant-numeric:tabular-nums;min-width:40px;text-align:center}
+#alignment nav{left:0;right:0;display:grid;grid-template-columns:1fr 1fr;gap:7vw}
+#alignment section{gap:8px}
+#alignment section:first-child{justify-content:flex-end}
+@media(max-width:630px){#alignment button{min-width:55px;padding:0 7px}#alignment section{gap:4px}}
+@media(max-height:230px){.eye p{display:none}.eye{bottom:19px}}
+@media(max-width:640px) and (orientation:landscape){nav,section{gap:5px}nav button{padding:0 10px}#vr svg{display:none}}
 @media(max-width:550px){
 main{background:linear-gradient(#071525c9,transparent 26%,transparent 56%,#071525e8 86%);padding-left:14px;padding-right:14px}
 header{gap:8px}strong{font-size:17px}
@@ -64,13 +82,27 @@ body.empty #title{font-size:clamp(17px,2vw,24px)}
 <label><svg viewBox="0 0 24 24"><path d="M2 6Q2 4 4 4H9L12 7H20Q22 7 22 9V18Q22 20 20 20H4Q2 20 2 18Z M3 10H21"/></svg>选择视频<input aria-label="选择本地全景视频" id="pick" type="file" accept="video/*,.mp4,.mov"></label></header>
 <footer>
 <p id="hint" role="status">正在准备全景画面…</p>
-<section id="align"><label>镜片间距 <input id="gap" style="width:114px;flex:none" type="range" min="-14" max="14" value="0"></label></section>
 <div class="track"><span id="now">0:00</span><input aria-label="播放进度" type="range" id="seek" value="0" min="0" step="0.05"><span id="end">0:00</span></div>
 <nav><section><button id="play" aria-label="播放"><svg viewBox="0 0 24 24"><path id="symbol" fill="currentColor" d="M7 4L20 12L7 20Z"/></svg></button>
-<button id="center">回正</button></section>
+<button id="center">回正</button><button id="calibrate">重影校准</button></section>
 <section><button id="motion">开启陀螺仪</button>
 <button id="vr"><svg viewBox="0 0 24 24"><path d="M4 5H20Q23 5 23 9V16Q23 19 20 19H16L13 15H11L8 19H4Q1 19 1 16V9Q1 5 4 5Z"/><circle cx="7" cy="11" r="2"/><circle cx="17" cy="11" r="2"/></svg><span id="mode">眼镜模式</span></button></section></nav>
 </footer></main>
-<script src="player.js"></script>
+<div id="alignment" hidden role="dialog" aria-modal="true" aria-label="重影校准">
+<div class="eye">
+<p>让中线对准眼镜盒隔板</p>
+<svg viewBox="0 0 128 128" aria-hidden="true">
+<circle cx="64" cy="64" r="48" stroke="#7791ac" stroke-width="1"/>
+<circle cx="64" cy="64" r="29"/>
+<path d="M64 4v17M64 107v17M4 64h17M107 64h17"/>
+<path d="M64 48v32M48 64h32" stroke="#ffcd51" stroke-width="4"/>
+</svg>
+</div>
+<nav aria-label="左右画面间距">
+<section><button id="closer">向内</button><output id="value" aria-label="间距调整值"></output><button id="apart">向外</button></section>
+<section><button id="resetGap">复位</button><button id="done">完成</button></section>
+</nav>
+</div>
+<script src="player.js?v=align1"></script>
 </body>
 </html>
