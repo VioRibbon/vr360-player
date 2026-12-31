@@ -23,6 +23,9 @@ p{font-size:15px;color:#c3d2e2;margin:12px 0 24px}
 .actions{display:grid;gap:11px}
 .row>*{flex:1}
 small{display:block;font-size:12px;color:#9aafc4;margin-top:16px}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.foot a{font-size:13px;color:#c3d2e2;padding:3px 0}
+#choose:disabled{opacity:.85}
 #error{color:#ffd27a;font-size:14px;margin:10px 0 0}
 #camera{position:fixed;width:1px;height:1px;pointer-events:none;opacity:.01;top:0;left:0}
 body[data-mode="aim"] #camera{opacity:1;object-fit:contain;background:#06101c;width:100%;height:100%}
@@ -47,7 +50,8 @@ body.live #tracking:before{content:"";width:7px;height:7px;border-radius:50%;bac
 #lost span{font-size:14px;color:#ffdc82}
 body:not(.split) #lost span+span{display:none}
 @media(orientation:portrait){
- body[data-mode="home"] #stage{width:100%;height:51%}
+ body[data-mode="home"]{background:#172e43;--offset:max(0px,calc(var(--top) - 14px))}
+ body[data-mode="home"] #stage{top:var(--offset);width:100%;height:calc(51% - var(--offset))}
  #menu{inset:48% 0 0;width:100%;padding:24px var(--side) var(--bottom);border-radius:24px 24px 0 0;background:var(--navy);gap:0;justify-content:safe center}
  #menu header{position:fixed;inset:var(--top) var(--side) auto;width:auto;max-width:none;pointer-events:auto;filter:drop-shadow(0 1px 3px #041325)}
  header a{color:#e4edf7}
@@ -66,10 +70,12 @@ body:not(.split) #lost span+span{display:none}
  small{margin-top:10px}.actions{gap:8px}
 }
 @media(max-height:700px) and (orientation:portrait){
- body[data-mode="home"] #stage{height:44%}
+ body[data-mode="home"]{--offset:calc(var(--top) + 34px)}
+ body[data-mode="home"] #stage{height:calc(44% - var(--offset))}
  #menu{top:41%;padding-top:16px}
  button,button.go{min-height:45px}
  small{margin-top:10px}
 }
 @media(max-height:332px){#menu header img{display:none}#menu{gap:8px}small{font-size:11px}}
-@media(max-width:360px){:root{--side:14px}#player button{padding:0 10px}#tracking{padding:4px 2px}}
+@media(max-width:412px){body:not(.live) #tracking{display:none}#exit{margin-right:auto}#player button{padding:0 11px}}
+@media(max-width:360px){:root{--side:14px}#player button{padding:0 10px}#tracking{padding:4px 2px}.row button{padding:0 9px;font-size:14px}}

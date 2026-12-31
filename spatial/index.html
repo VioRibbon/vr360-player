@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="icon" href="../icon.png">
 <link rel="manifest" href="./app.webmanifest">
-<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./style.css?v=2">
 <title>空间放映室</title>
 </head>
 <body data-mode="home">
@@ -22,17 +22,17 @@
 <main id="menu">
   <header><img src="../apple-touch-icon.png" alt="" width="34" height="34"><h1>空间放映室</h1><a href="./target.html" target="_blank" rel="noopener">电脑定位图 ↗</a></header>
   <section>
-    <h2 id="asset">港口吊装</h2>
-    <p id="help">电脑打开定位图，手机横过来对准黑白方块。坐稳后，轻移手机看场景的侧面。</p>
+    <h2 id="asset">打开三维场景</h2>
+    <p id="help">把微信收到的 ZIP 存到「文件」，在这里选中就能播放。无需解压，也可以直接选 GLB 模型。</p>
     <div class="actions">
-      <button class="go" id="start"><svg viewBox="0 0 24 24"><path d="M4 6h3l2-3h6l2 3h3q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V8q0-2 2-2Z"/><circle cx="12" cy="13" r="4"/></svg>开启后置相机定位</button>
+      <button class="go" id="choose"><svg viewBox="0 0 24 24"><path d="M2 17V6q0-2 2-2h5l3 3h7q2 0 2 2v1M2 18l2-7h18l-2 7q-.5 2-2 2H4q-2 0-2-2Z"/></svg><span id="chooseLabel">选择本机文件</span></button>
       <div class="row">
-        <button id="choose"><svg viewBox="0 0 24 24"><path d="M2 17V6q0-2 2-2h5l3 3h7q2 0 2 2v1M2 18l2-7h18l-2 7q-.5 2-2 2H4q-2 0-2-2Z"/></svg>选本机文件</button>
-        <button id="preview">直接预览</button>
+        <button id="preview">试播港口示例</button>
+        <button id="start"><svg viewBox="0 0 24 24"><path d="M4 6h3l2-3h6l2 3h3q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V8q0-2 2-2Z"/><circle cx="12" cy="13" r="4"/></svg>相机定位</button>
       </div>
       <input id="file" type="file" hidden>
     </div>
-    <small id="privacy">仅支持内嵌资源的 GLB。文件和相机画面只在本机处理。</small>
+    <small class="foot"><span>文件和相机画面只在本机处理</span><a href="../">全景视频 ↗</a></small>
     <p id="error" role="alert" hidden></p>
   </section>
 </main>
@@ -47,6 +47,7 @@
     <nav>
       <button id="exit">返回</button>
       <span id="tracking">拖动查看</span>
+      <button id="locate">定位</button>
       <button id="center">回正</button>
       <button id="split">眼镜模式</button>
     </nav>
@@ -59,6 +60,6 @@
 </div>
 <div id="notice" role="status" hidden></div>
 <noscript>请启用 JavaScript 后再打开。</noscript>
-<script type="module" src="./viewer.js"></script>
+<script type="module" src="./viewer.js?v=2"></script>
 </body>
 </html>
