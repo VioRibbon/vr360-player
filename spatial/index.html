@@ -13,22 +13,22 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="icon" href="../icon.png">
 <link rel="manifest" href="./app.webmanifest">
-<link rel="stylesheet" href="./style.css?v=4">
+<link rel="stylesheet" href="./style.css?v=5">
 <title>空间放映室</title>
 </head>
 <body data-mode="home">
 <canvas id="stage" aria-label="三维场景，拖动查看"></canvas>
 <video id="camera" muted playsinline webkit-playsinline aria-hidden="true"></video>
 <main id="menu">
-  <header><img src="../apple-touch-icon.png" alt="" width="34" height="34"><h1>空间放映室</h1><a href="./target.html?v=4" target="_blank" rel="noopener">电脑定位图 ↗</a></header>
+  <header><img src="../apple-touch-icon.png" alt="" width="34" height="34"><h1>空间放映室</h1><a href="./target.html?v=5" target="_blank" rel="noopener">备用定位图 ↗</a></header>
   <section>
     <h2 id="asset">打开三维场景</h2>
-    <p id="help">选择微信保存的 ZIP 或 GLB，无需解压。只转头用「360° 环视」，还想移动就点「定位＋环视」。</p>
+    <p id="help">微信保存的 ZIP 或 GLB 可以直接打开。<br>点「环境定位」，转头和走动都能换视角。</p>
     <div class="actions">
       <button class="go" id="choose"><svg viewBox="0 0 24 24"><path d="M2 17V6q0-2 2-2h5l3 3h7q2 0 2 2v1M2 18l2-7h18l-2 7q-.5 2-2 2H4q-2 0-2-2Z"/></svg><span id="chooseLabel">选择本机文件</span></button>
       <div class="row">
         <button id="preview">试播港口示例</button>
-        <button id="start"><svg viewBox="0 0 24 24"><path d="M4 6h3l2-3h6l2 3h3q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V8q0-2 2-2Z"/><circle cx="12" cy="13" r="4"/></svg>定位＋环视</button>
+        <button id="start"><svg viewBox="0 0 24 24"><path d="M4 6h3l2-3h6l2 3h3q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V8q0-2 2-2Z"/><circle cx="12" cy="13" r="4"/></svg><span id="startLabel">环境定位</span></button>
       </div>
       <input id="file" type="file" hidden>
     </div>
@@ -40,6 +40,8 @@
   <div class="frame"></div>
   <span id="aimText" role="status">让黑白方块和白边完整入镜</span>
   <button id="cancel">关闭相机</button>
+  <button id="switchCamera" hidden>改用定位图</button>
+  <button id="enterRoom" disabled hidden>识别环境中…</button>
 </div>
 <div id="player">
   <div id="lost" hidden role="status"><span>请重新对准定位图</span><span>请重新对准定位图</span></div>
@@ -48,7 +50,7 @@
       <button id="exit">返回</button>
       <span id="tracking">拖动查看</span>
       <button id="motion" aria-pressed="false" hidden>360° 环视</button>
-      <button id="locate">定位＋环视</button>
+      <button id="locate">环境定位</button>
       <button id="center">回正</button>
       <button id="split">眼镜模式</button>
     </nav>
@@ -61,6 +63,6 @@
 </div>
 <div id="notice" role="status" hidden></div>
 <noscript>请启用 JavaScript 后再打开。</noscript>
-<script type="module" src="./viewer.js?v=4"></script>
+<script type="module" src="./viewer.js?v=5"></script>
 </body>
 </html>

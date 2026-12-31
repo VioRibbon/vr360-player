@@ -38,6 +38,13 @@ body[data-mode="aim"] #camera{opacity:1;object-fit:contain;background:#06101c;wi
 #tools{display:flex;flex-direction:column;justify-content:space-between;padding:var(--top) var(--side) var(--bottom);transition:opacity .2s;background:linear-gradient(#06132199,transparent 27%,transparent 72%,#06132180)}
 nav,#timeline{gap:9px}
 #player button,#aim button{border-radius:22px;min-height:42px;background:#101d2ce6;pointer-events:auto;padding:0 16px;font-size:15px}
+#aim #switchCamera{left:auto;right:var(--side)}
+#aim.room{background:linear-gradient(#06142577,transparent 26%,transparent 50%,#08172bcc)}
+#aim.room .frame{display:none}
+#aim.room #aimText{bottom:calc(var(--bottom) + 59px);font-size:15px;max-width:min(90vw,460px);text-wrap:balance}
+#aim #enterRoom{top:auto;bottom:var(--bottom);left:50%;transform:translateX(-50%);min-width:172px;height:48px;background:var(--gold);color:#142333;font-size:16px;border:0;border-radius:24px}
+#aim #enterRoom:disabled{color:white;background:#152333de;opacity:1}
+#aim #enterRoom:enabled:active{transform:translateX(-50%) scale(.97)}
 #tracking{margin-right:auto;padding:4px 9px;border-radius:16px;color:white;font-size:13px;background:#0a182baa}
 #player #motion{color:var(--gold);border-color:#ffce5280}
 #player #motion[aria-pressed=true]{color:#152231;background:var(--gold);border-color:transparent}
