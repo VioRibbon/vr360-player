@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; media-src blob:; connect-src 'none'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<script src="harbor.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#101b28">
+<title>全景放映室</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:#05080c;color:white;margin:0;font:15px -apple-system,BlinkMacSystemFont,"Microsoft YaHei",sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}
+canvas,main{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+video{position:fixed;width:1px;height:1px;pointer-events:none;opacity:.01}
+main{display:flex;flex-direction:column;justify-content:space-between;padding:max(16px,env(safe-area-inset-top)) max(22px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(22px,env(safe-area-inset-left));background:linear-gradient(#091929ad,transparent 25%,transparent 56%,#05101ceb);pointer-events:none}
+header,nav,.track,button,label,section{display:flex;align-items:center;gap:12px}
+header,nav,.track{justify-content:space-between}
+strong{font-size:19px;letter-spacing:.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 1px 6px #17293d;flex:1}
+button,label,input{pointer-events:auto;cursor:pointer}
+button,label{height:44px;border:0;border-radius:24px;justify-content:center;font-size:14px;font-family:inherit;font-weight:600;color:white;background:#101f32d9;padding:0 17px;gap:7px;white-space:nowrap}
+button:focus-visible,label:focus-within{outline:3px solid #fff}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#play{width:46px;height:46px;padding:0;background:white;color:#102538}
+#vr{background:#ffcd51;color:#1b2535}
+#motion.on{background:#17493e;color:#b5ffe1}
+#pick{position:absolute;width:1px;height:1px;opacity:0}
+input[type=range]{width:0;min-width:0;flex:1;accent-color:#ffcd51;height:28px}
+.track{margin-bottom:7px;font-variant-numeric:tabular-nums;font-size:13px}
+#hint{margin:0 0 4px;font-size:14px;line-height:1.5;text-shadow:0 1px 5px #000,0 1px 10px #000}
+#hint.warn{background:#362713f5;color:#ffdf92;padding:8px 12px;border-radius:8px;width:fit-content}
+body.hide main{display:none}
+[hidden]{display:none!important}
+#align{display:none}
+body.split #align{display:flex;justify-content:center;margin-bottom:6px}
+@media(max-width:550px){
+main{background:linear-gradient(#071525c9,transparent 26%,transparent 56%,#071525e8 86%);padding-left:14px;padding-right:14px}
+header{gap:8px}strong{font-size:17px}
+button,label{padding:0 12px;font-size:13px}
+nav,section{gap:6px}
+#vr svg{display:none}
+#motion{min-width:90px}
+}
+@media(max-width:370px){button,label{padding:0 8px}main{padding-left:8px;padding-right:8px}#motion{min-width:0}}
+@media(max-height:450px){main{padding-top:8px;padding-bottom:max(7px,env(safe-area-inset-bottom))}#hint{font-size:13px}.track{margin-bottom:2px}}
+body.empty .track,body.empty #play{display:none}
+body.empty header label{background:#ffcd51;color:#162332}
+body.empty #vr{background:#152b40;color:white}
+body.empty #hint{margin-bottom:15px;font-weight:500}
+body.empty main{background:linear-gradient(#0a1b2ca8,transparent 27%,transparent 58%,#081b2fd9)}
+#brand{display:flex;align-items:center;gap:10px;min-width:0}
+#brand svg{display:none}
+body.empty #brand svg{display:block;width:34px;height:34px;color:#ffcd51}
+body.empty #title{font-size:clamp(17px,2vw,24px)}
+#hint:empty{display:none}
+@media(max-width:365px){#brand{gap:5px}body.empty #brand svg{width:26px}}
+</style>
+<body class="empty">
+<video id="film" loop muted playsinline webkit-playsinline preload="metadata"></video>
+<canvas id="scene"></canvas>
+<main>
+<header><div id="brand"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="10.6"/><ellipse cx="16" cy="16" rx="15" ry="5.5" transform="rotate(-25 16 16)"/><circle cx="28" cy="8" r="2" fill="currentColor"/></svg><strong id="title">全景放映室</strong></div>
+<label><svg viewBox="0 0 24 24"><path d="M2 6Q2 4 4 4H9L12 7H20Q22 7 22 9V18Q22 20 20 20H4Q2 20 2 18Z M3 10H21"/></svg>选择视频<input aria-label="选择本地全景视频" id="pick" type="file" accept="video/*,.mp4,.mov"></label></header>
+<footer>
+<p id="hint" role="status">正在准备全景画面…</p>
+<section id="align"><label>镜片间距 <input id="gap" style="width:114px;flex:none" type="range" min="-14" max="14" value="0"></label></section>
+<div class="track"><span id="now">0:00</span><input aria-label="播放进度" type="range" id="seek" value="0" min="0" step="0.05"><span id="end">0:00</span></div>
+<nav><section><button id="play" aria-label="播放"><svg viewBox="0 0 24 24"><path id="symbol" fill="currentColor" d="M7 4L20 12L7 20Z"/></svg></button>
+<button id="center">回正</button></section>
+<section><button id="motion">开启陀螺仪</button>
+<button id="vr"><svg viewBox="0 0 24 24"><path d="M4 5H20Q23 5 23 9V16Q23 19 20 19H16L13 15H11L8 19H4Q1 19 1 16V9Q1 5 4 5Z"/><circle cx="7" cy="11" r="2"/><circle cx="17" cy="11" r="2"/></svg><span id="mode">眼镜模式</span></button></section></nav>
+</footer></main>
+<script src="player.js"></script>
+</body>
+</html>
