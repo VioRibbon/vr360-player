@@ -92,29 +92,40 @@ function orientation(e){
  if(zero===null&&Math.hypot(f[0],f[2])>.1)zero=atan2(f[0],f[2]);
  dirty=true;
  if(!tracking&&zero!==null){
-  tracking=true;$('motion').textContent='已跟随转头';$('motion').classList.add('on');
+  clearInterval(watch);tracking=true;$('motion').textContent='已跟随转头';$('motion').classList.add('on');
   say('轻转手机检查方向，面向正前方时点「回正」。');reveal(3300)
  }
 }
 function center(){zero=pose?atan2(pose[2][0],pose[2][2]):null;dx=0;dy=active||!source?0:-.16;dirty=true}
+// Use the same window for permission and events, including in the scene viewer.
+let sensors=window,request=null;
 function stopMotion(){
- clearInterval(watch);removeEventListener('deviceorientation',orientation);
+ request=null;clearInterval(watch);sensors.removeEventListener('deviceorientation',orientation);
  tracking=active=false;pose=null;center();$('motion').textContent='开启陀螺仪';$('motion').classList.remove('on');say('可拖动画面环视。')
 }
+addEventListener('pagehide',()=>{if(active||request)stopMotion()});
 async function enable(){
- if(/MicroMessenger/i.test(navigator.userAgent)&&!window.DeviceOrientationEvent)return fail('请点右上角「···」，选择在 Safari 中打开。');
+ if(active||request)return;
+ const sensor=sensors.DeviceOrientationEvent;
+ if(/MicroMessenger/i.test(navigator.userAgent)&&!sensor)return fail('请点右上角「···」，选择在 Safari 中打开。');
  if(!isSecureContext)return fail('请用 Safari 从安全链接打开此页。');
- if(!window.DeviceOrientationEvent)return fail('当前浏览器未提供方向数据，请用 iPhone 的 Safari 打开。');
- try{
-  if(typeof DeviceOrientationEvent.requestPermission==='function'&&await DeviceOrientationEvent.requestPermission()!=='granted')
-   return fail('未获运动与方向权限。请在 Safari 允许此网站访问后重试。')
- }catch{ return fail('无法申请运动权限。请用 Safari 打开网页后再点一次。') }
- if(active)return;
- active=true;center();$('motion').textContent='等待转动';say('请将手机竖起，屏幕朝向自己，左右轻转。');
- lastEvent=performance.now();addEventListener('deviceorientation',orientation);
+ if(!sensor)return fail('当前浏览器未提供方向数据，请用 iPhone 的 Safari 打开。');
+ if(typeof sensor.requestPermission==='function'){
+  const token=request={};
+  try{
+   const permission=await sensor.requestPermission();
+   if(request!==token)return;
+   if(permission!=='granted')return fail('未获运动与方向权限。请点「开启陀螺仪」并选「允许」。没弹窗时，请彻底退出 Safari 后重开。')
+  }catch{
+   if(request===token)fail('未能请求权限。请在 Safari 里直接点「开启陀螺仪」。');
+   return
+  }finally{if(request===token)request=null}
+ }
+ active=true;center();$('motion').textContent='等待转动';say('请将手机立起，屏幕朝向自己，左右轻转。');
+ lastEvent=performance.now();sensors.addEventListener('deviceorientation',orientation);
  watch=setInterval(()=>{
-  if(!document.hidden&&performance.now()-lastEvent>3200){
-   stopMotion();fail('未收到陀螺仪数据，请在 Safari 中允许运动与方向访问后重试。')
+  if(!document.hidden&&performance.now()-lastEvent>5000){
+   stopMotion();fail('还没收到方向数据。请立起手机，点「开启陀螺仪」后左右轻转。')
   }
  },800)
 }
@@ -150,7 +161,7 @@ $('vr').onclick=()=>{
  if(split){mode(false);return}
  if(canvas.width<canvas.height)return fail('请关闭竖排方向锁定，横放手机后再点「眼镜模式」。');
  mode(true);center();wake();
- if(!active&&navigator.maxTouchPoints)enable();
+ if(!active&&(navigator.maxTouchPoints>0||matchMedia('(pointer:coarse)').matches))enable();
  else if(tracking)say('已跟随转头，轻点画面可显示控制栏。');
  if(source&&v.paused)play();else reveal(2200)
 };
@@ -192,6 +203,7 @@ function load(file){
 }
 function openPanorama(file,back){
  if(back){
+  sensors=window.parent;
   const button=document.createElement('button');
   button.textContent='返回';
   button.onclick=()=>{
@@ -203,7 +215,8 @@ function openPanorama(file,back){
  }
  body.classList.remove('empty');preview=false;load(file);
  $('title').textContent=file.name.replace(/\.[^.]+$/,'');
- say(back?'全景视频可以转头看。要走动，请返回选择三维包。':'拖动环视，或开启陀螺仪。');play()
+ if(!active)say(back?'全景视频可以转头看。要走动，请返回选择三维包。':'拖动环视，或开启陀螺仪。');
+ play()
 }
 $('pick').onchange=e=>{
  const file=e.target.files[0];if(!file)return;
