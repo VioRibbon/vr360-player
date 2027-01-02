@@ -1,0 +1,16 @@
+.DS_Store
+Thumbs.db
+.env
+.env.*
+*.log
+__pycache__/
+node_modules/
+
+# Local playback and tracking samples
+*.mp4
+*.m4v
+*.mov
+*.webm
+*.glb
+*.usdz
+*.zip
