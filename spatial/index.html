@@ -13,26 +13,30 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="icon" href="../icon.png">
 <link rel="manifest" href="./app.webmanifest">
-<link rel="stylesheet" href="./style.css?v=6">
+<link rel="stylesheet" href="./style.css?v=7">
 <title>空间放映室</title>
 </head>
 <body data-mode="home">
 <canvas id="stage" aria-label="三维场景，拖动查看"></canvas>
 <video id="camera" muted playsinline webkit-playsinline aria-hidden="true"></video>
 <main id="menu">
-  <header><img src="../apple-touch-icon.png" alt="" width="34" height="34"><h1>空间放映室</h1><a href="./target.html?v=6" target="_blank" rel="noopener">备用定位图 ↗</a></header>
+  <header><img src="../apple-touch-icon.png" alt="" width="34" height="34"><h1>空间放映室</h1><a href="./target.html?v=7" target="_blank" rel="noopener">备用定位图 ↗</a></header>
   <section>
     <h2 id="asset">打开场景或视频</h2>
-    <p id="help">选 ZIP 或 GLB，转头和走动都能换视角。<br>选全景 MP4，转头看四周。</p>
+    <p id="help">全景 MP4 可以转头看四周。<br>三维 ZIP 或 GLB 还可以走动。</p>
     <div class="actions">
-      <button class="go" id="choose"><svg viewBox="0 0 24 24"><path d="M2 17V6q0-2 2-2h5l3 3h7q2 0 2 2v1M2 18l2-7h18l-2 7q-.5 2-2 2H4q-2 0-2-2Z"/></svg><span id="chooseLabel">选择本机文件</span></button>
+      <div class="row files">
+        <button class="go" id="videoPick"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM10 9l5 3-5 3z"/></svg><span id="videoLabel">选全景视频</span></button>
+        <button id="choose"><svg viewBox="0 0 24 24"><path d="M2 17V6q0-2 2-2h5l3 3h7q2 0 2 2v1M2 18l2-7h18l-2 7q-.5 2-2 2H4q-2 0-2-2Z"/></svg><span id="chooseLabel">选三维场景</span></button>
+      </div>
       <div class="row">
         <button id="preview">试播港口示例</button>
         <button id="start"><svg viewBox="0 0 24 24"><path d="M4 6h3l2-3h6l2 3h3q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V8q0-2 2-2Z"/><circle cx="12" cy="13" r="4"/></svg><span id="startLabel">环境定位</span></button>
       </div>
+      <input id="videoFile" type="file" accept="video/*,.mp4,.m4v,.mov" hidden>
       <input id="file" type="file" hidden>
     </div>
-    <small class="foot"><span>文件和相机画面只在本机处理</span><a href="../">全景视频 ↗</a></small>
+    <small class="foot"><span>文件和相机画面只在本机处理</span><a href="../?v=7">独立播放器 ↗</a></small>
     <p id="error" role="alert" hidden></p>
   </section>
 </main>
@@ -63,6 +67,6 @@
 </div>
 <div id="notice" role="status" hidden></div>
 <noscript>请启用 JavaScript 后再打开。</noscript>
-<script type="module" src="./viewer.js?v=6"></script>
+<script type="module" src="./viewer.js?v=7"></script>
 </body>
 </html>
