@@ -190,9 +190,24 @@ function load(file){
  v.pause();if(source)URL.revokeObjectURL(source);
  uploaded=-1;source=URL.createObjectURL(file);v.src=source;v.load();center()
 }
+function openPanorama(file,back){
+ if(back){
+  const button=document.createElement('button');
+  button.textContent='返回';
+  button.onclick=()=>{
+   v.pause();stopMotion();lock?.release();
+   URL.revokeObjectURL(source);
+   back()
+  };
+  $('brand').prepend(button)
+ }
+ body.classList.remove('empty');preview=false;load(file);
+ $('title').textContent=file.name.replace(/\.[^.]+$/,'');
+ say(back?'全景视频可以转头看。要走动，请返回选择三维包。':'拖动环视，或开启陀螺仪。');play()
+}
 $('pick').onchange=e=>{
  const file=e.target.files[0];if(!file)return;
- body.classList.remove('empty');preview=false;load(file);$('title').textContent=file.name.replace(/\.[^.]+$/,'');e.target.value='';say('拖动环视，或开启陀螺仪。');play()
+ e.target.value='';openPanorama(file)
 };
 addEventListener('resize',resize);resize();requestAnimationFrame(frame);
 upload(harbor());

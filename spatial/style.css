@@ -12,6 +12,9 @@ button.go{background:var(--gold);color:#1b2531;min-height:54px;border:0;font-siz
 a{text-decoration:none}
 [hidden],body:not([data-mode="home"]) #menu,body:not([data-mode="aim"]) #aim,body:not([data-mode="play"]) #player{display:none!important}
 #stage{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:none;outline:none}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:none}
+body[data-mode="video"] iframe{display:block;background:#05080c}
+body[data-mode="video"] #stage{visibility:hidden}
 body[data-mode="home"] #stage{width:55%}
 #menu{position:absolute;inset:0 0 0 auto;width:45%;display:flex;justify-content:center;flex-direction:column;gap:clamp(20px,5vh,66px);padding:var(--top) max(var(--side),4.5vw) var(--bottom);overflow:auto}
 #menu>*{width:100%;max-width:440px;align-self:center;flex-shrink:0}
